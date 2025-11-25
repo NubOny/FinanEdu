@@ -1,12 +1,90 @@
-{% extends 'FinanEdu_content/base.html' %}
+{% extends "FinanEdu_content/base.html" %}
 {% load static %}
 
+{% block title %}FinanEdu - Educação Financeira Gamificada{% endblock %}
 
-{% block conteudo %}
+{% block content %}
 
-<h1>teste</h1>
-<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente illum minus ullam aliquam dolores? Molestiae consectetur nulla, cum nobis voluptates voluptate, aliquid officia obcaecati quibusdam ratione incidunt magni, fugit natus.
-Ad eum nostrum autem, facilis, libero quis commodi in assumenda, ipsum necessitatibus nulla repellat! Eius facere modi voluptatibus, ipsam atque corporis vitae pariatur voluptates quisquam ipsa, natus deserunt suscipit debitis!
-Delectus ratione quia ipsum error odit alias exercitationem fugiat voluptatibus ut neque, mollitia beatae repellat voluptas dolor facere dolorem repellendus similique maiores earum facilis. Beatae deleniti quasi dicta ipsa fugiat!</p>
+<div class="container">
+
+  <!-- Introdução -->
+<a href="{% url 'conteudo_introducao' %}" class="card-link">
+<section id="introducao" class="card">
+  <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f">
+  </div>
+  <div class="card-content">
+    <h2><i class="fas fa-book"></i> Introdução</h2>
+    <p>A educação financeira é essencial para tomar decisões informadas...</p>
+    <span class="btn-card">Acessar conteúdo</span>
+  </div>
+</section>
+</a>
+
+
+  <!-- Orçamento -->
+  <a href="{% url 'conteudo_orcamento' %}" class="card-link">
+<section id="orcamento" class="card">
+  
+  <div class="card-image">
+    <img src="{% static 'img/orcamento_pessoal.jpg' %}">
+  </div>
+
+  <div class="card-content">
+    <h2><i class="fas fa-calculator"></i> Orçamento Pessoal</h2>
+    <p>Aprenda a controlar receitas e despesas...</p>
+    <span class="btn-card">Acessar conteúdo</span>
+  </div>
+
+</section>
+</a>
+
+
+  <!-- Dívidas -->
+<a href="{% url 'conteudo_dividas' %}" class="card-link">
+<section id="dividas" class="card">
+  <div class="card-image">
+    <img src="{% static 'img/educacaodividas.jpg' %}">
+  </div>
+  <div class="card-content">
+    <h2><i class="fas fa-credit-card"></i> Dívidas</h2>
+    <p>Aprenda a evitar juros altos e organizar pagamentos.</p>
+    <span class="btn-card">Acessar conteúdo</span>
+  </div>
+</section>
+</a>
+
+
+<!-- Planejamento -->
+<a href="{% url 'conteudo_planejamento' %}" class="card-link">
+<section id="planejamento" class="card">
+  <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+  </div>
+  <div class="card-content">
+    <h2><i class="fas fa-tasks"></i> Planejamento Financeiro</h2>
+    <p>Defina metas e acompanhe seu crescimento financeiro.</p>
+    <span class="btn-card">Acessar conteúdo</span>
+  </div>
+</section>
+</a>
+
+
+<!-- Consumo Consciente -->
+<a href="{% url 'conteudo_consumo' %}" class="card-link">
+<section id="consumo" class="card">
+  <div class="card-image">
+    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0">
+  </div>
+  <div class="card-content">
+    <h2><i class="fas fa-leaf"></i> Consumo Consciente</h2>
+    <p>Compre apenas o necessário e evite gastos por impulso.</p>
+    <span class="btn-card">Acessar conteúdo</span>
+  </div>
+</section>
+</a>
+
+
+</div>
 
 {% endblock %}
