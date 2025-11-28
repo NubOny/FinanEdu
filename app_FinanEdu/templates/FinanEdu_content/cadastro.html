@@ -1,0 +1,21 @@
+{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% load static %}
+{% block title %} Login - FinanEdu {% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="card auth-card">
+        <h2></h2>
+        <form action="">
+            <input type="text" name="username" placeholder="Usuário" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password1" placeholder="Senha" required>
+            <input type="password" name="password2" placeholder="Confirmar Senha" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p>Já tem conta? <a href="{% url 'login' %}">Entrar</a></p>
+    </div>
+</div>
+{% endblock %}

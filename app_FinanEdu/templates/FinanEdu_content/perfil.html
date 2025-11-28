@@ -1,0 +1,122 @@
+{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}Meu Perfil{% endblock %}
+
+{% block content %}
+
+<div class="perfil-container">
+
+    <!-- NAV DAS ABAS -->
+    <div class="perfil-tabs">
+        <button class="tab-btn active" data-tab="perfil">Perfil</button>
+        <button class="tab-btn" data-tab="dashboard">Dashboard</button>
+    </div>
+
+    <!-- CONTEÚDO DO PERFIL -->
+    <div id="tab-perfil" class="tab-content active">
+
+        <div class="perfil-wrapper">
+
+          <!-- CARD DO USUÁRIO -->
+          <div class="card perfil-header-card">
+              <div class="perfil-header-left">
+
+                  <div class="perfil-avatar-box">
+                    {% if perfil.avatar %}
+                      <img src="{{ perfil.avatar.url }}" class="perfil-avatar">
+                    {% else %}
+                      <img src="{% static 'img/image.png' %}" class="perfil-avatar">
+                    {% endif %}
+                    <a href="{% url 'editar_perfil' %}" class="edit-photo-btn">
+                      <i class="fas fa-camera"></i>
+                    </a>
+                  </div>
+
+                  <div class="perfil-info">
+                    <h2>{{ perfil.user.username }}</h2>
+                    <p class="perfil-stats-line">
+                      <strong>{{ perfil.pontos }}</strong> pontos • 
+                      <strong>{{ perfil.xp }}</strong> XP • 
+                      Nível <strong>{{ perfil.nivel }}</strong>
+                    </p>
+                  </div>
+
+              </div>
+
+              <div class="perfil-progress-box">
+                  <label>Progresso para o próximo nível</label>
+
+                  <div class="perfil-progress-bar">
+                      <div class="perfil-progress-fill" style="width: {{ pct_depois }}%;"></div>
+                  </div>
+
+                  {% if proximo_nivel_xp %}
+                  <p class="progress-mini">
+                    {{ perfil.xp }} / {{ proximo_nivel_xp }} XP
+                  </p>
+                  {% endif %}
+              </div>
+          </div>
+
+          <!-- HISTÓRICO -->
+          <div class="card historico-card">
+             <h3>Histórico de Quizzes</h3>
+
+             {% if resultados %}
+             <ul class="timeline">
+                 {% for r in resultados %}
+                 <li class="timeline-item">
+                    <div class="timeline-left">
+                        <div class="timeline-circle"></div>
+                        <div>
+                            <strong>{{ r.quiz.titulo }}</strong>
+                            <p class="muted small">{{ r.data_realizacao|date:"d/m/Y H:i" }}</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-right">
+                        <span class="badge">+{{ r.xp_ganho }} XP</span>
+                        <span class="score">{{ r.pontuacao }}</span>
+                    </div>
+                 </li>
+                 {% endfor %}
+             </ul>
+             {% else %}
+               <p>Nenhum quiz respondido ainda.</p>
+             {% endif %}
+          </div>
+
+        </div>
+
+    </div>
+
+    <!-- CONTEÚDO DO DASHBOARD (INCLUÍDO DE OUTRO ARQUIVO) -->
+    <div id="tab-dashboard" class="tab-content">
+        {% include 'core/partials/dashboard_inner.html' %}
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabs = document.querySelectorAll(".tab-content");
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            // remover ativo de todos
+            tabButtons.forEach(b => b.classList.remove("active"));
+            tabs.forEach(t => t.classList.remove("active"));
+
+            // ativar o clicado
+            btn.classList.add("active");
+            document.querySelector(`#tab-${btn.dataset.tab}`).classList.add("active");
+        });
+    });
+});
+</script>
+{% endblock %}

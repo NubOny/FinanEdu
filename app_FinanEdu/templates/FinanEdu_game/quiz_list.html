@@ -1,0 +1,52 @@
+{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% load static %}
+{% block title %}Quizzes{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Escolha um Quiz</h2>
+
+<div class="tiles-grid">
+  {% if not from_db and static_quizzes %}
+    {% for quiz in static_quizzes %}
+      {% comment %} usamos índice forloop.counter como id para quizzes estáticos {% endcomment %}
+      <article class="quiz-tile quiz-level-{{ quiz.dificuldade|default:'facil'|lower }}">
+        <a class="tile-link" href="{% url 'quiz_detail' forloop.counter %}">
+          <div class="tile-body">
+            <div class="tile-head">
+              <h3 class="tile-title">{{ quiz.titulo }}</h3>
+              <span class="badge-level">{{ quiz.dificuldade|default:"fácil"|title }}</span>
+            </div>
+            <p class="tile-desc">{{ quiz.descricao|default:"Sem descrição"|truncatechars:130 }}</p>
+          </div>
+          <div class="tile-footer">
+            <span class="tile-meta">Questões: {{ quiz.questoes|length }}</span>
+            <span class="btn-start">Começar</span>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  {% else %}
+    {% for quiz in quizzes %}
+      <article class="quiz-tile quiz-level-{{ quiz.dificuldade|default:'facil'|lower }}">
+        <a class="tile-link" href="{% url 'quiz_detail' quiz.id %}">
+          <div class="tile-body">
+            <div class="tile-head">
+              <h3 class="tile-title">{{ quiz.titulo }}</h3>
+              <span class="badge-level">{{ quiz.get_dificuldade_display }}</span>
+            </div>
+            <p class="tile-desc">{{ quiz.descricao|default:"Sem descrição"|truncatechars:130 }}</p>
+          </div>
+          <div class="tile-footer">
+            <span class="tile-meta">Questões: {{ quiz.questoes.count }}</span>
+            <span class="btn-start">Começar</span>
+          </div>
+        </a>
+      </article>
+    {% empty %}
+      <p>Nenhum quiz disponível.</p>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

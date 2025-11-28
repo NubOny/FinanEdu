@@ -1,0 +1,51 @@
+{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}{{ quiz.titulo }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/quiz_play.css' %}">
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="quiz-play-container">
+    
+    <h2 class="quiz-title">{{ quiz.titulo }}</h2>
+    <p class="quiz-desc">{{ quiz.descricao }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for q in questoes %}
+        <div class="quiz-question-card">
+            <h3 class="question-text">{{ forloop.counter }}. {{ q.texto }}</h3>
+
+            <div class="options-grid">
+                {% if is_static %}
+                    {% for alt in q.alternativas %}
+                        <label class="option-card">
+                            <input type="radio" name="questao_{{ forloop.parentloop.counter0 }}" value="{{ forloop.counter0 }}" required>
+                            <span>{{ alt.texto }}</span>
+                        </label>
+                    {% endfor %}
+                {% else %}
+                    {% for alt in q.alternativas.all %}
+                        <label class="option-card">
+                            <input type="radio" name="questao_{{ q.id }}" value="{{ alt.id }}" required>
+                            <span>{{ alt.texto }}</span>
+                        </label>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="submit-area">
+            <button class="btn-primary quiz-submit">Enviar Respostas</button>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

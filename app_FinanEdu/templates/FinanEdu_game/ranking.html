@@ -1,0 +1,61 @@
+{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% load static %}
+{% block title %}Ranking{% endblock %}
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<h2 class="page-title">🏆 Ranking Geral</h2>
+
+<div class="ranking-container">
+
+    <table class="ranking-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Usuário</th>
+                <th>Nível</th>
+                <th>Pontos</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for perfil in perfis %}
+            <tr class="rank-item rank-pos-{{ forloop.counter }}">
+                <td class="rank-number">
+                    {% if forloop.counter == 1 %}
+                        🥇
+                    {% elif forloop.counter == 2 %}
+                        🥈
+                    {% elif forloop.counter == 3 %}
+                        🥉
+                    {% else %}
+                        {{ forloop.counter }}
+                    {% endif %}
+                </td>
+
+                <td class="rank-user">
+                    {% if perfil.avatar %}
+                        <img src="{{ perfil.avatar.url }}" class="rank-avatar">
+                    {% else %}
+                        <img src="{% static 'img/default-avatar.png' %}" class="rank-avatar">
+                    {% endif %}
+
+                    {{ perfil.user.username }}
+                </td>
+
+                <td class="rank-level">
+                    <span class="badge-level lvl-{{ perfil.nivel|lower }}">
+                        Nível {{ perfil.nivel }}
+                    </span>
+                </td>
+
+                <td class="rank-points">{{ perfil.pontos }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

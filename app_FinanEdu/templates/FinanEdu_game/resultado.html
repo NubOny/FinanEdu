@@ -1,0 +1,60 @@
+{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}Resultado do Quiz{% endblock %}
+
+{% block content %}
+
+<div class="resultado-container">
+
+    <!-- CARD PRINCIPAL -->
+    <div class="resultado-card">
+
+        <h2 class="resultado-titulo">
+            <i class="fas fa-check-circle"></i>
+            Resultado do Quiz
+        </h2>
+
+        <h3 class="quiz-nome">{{ quiz.titulo }}</h3>
+
+        <!-- PONTUAÇÃO -->
+        <div class="pontuacao-box">
+            <p class="pontuacao-label">Sua Pontuação</p>
+            <p class="pontuacao-valor">{{ resultado.pontuacao }}</p>
+        </div>
+
+        <!-- XP GANHO -->
+        <div class="xp-box">
+            <p class="xp-label">XP Ganho</p>
+            <p class="xp-valor">
+                {% if xp_ganho %}
+                    +{{ xp_ganho }} XP
+                {% else %}
+                    +{{ resultado.xp_ganho }} XP
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- PROGRESSO ATUAL -->
+        <div class="nivel-box">
+            <p><strong>{{ perfil.user.username }}</strong></p>
+            <p>Nível Atual: <strong>{{ perfil.nivel }}</strong></p>
+
+            <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: {{ porcentagem_progresso }}%;"></div>
+            </div>
+
+            <p class="progress-text">{{ perfil.xp }} XP</p>
+        </div>
+
+        <!-- Botões -->
+        <div class="resultado-botoes">
+            <a href="{% url 'quiz_list' %}" class="btn-resultado">Voltar para os Quizzes</a>
+            <a href="{% url 'perfil' %}" class="btn-secundario">Ver meu perfil</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

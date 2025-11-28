@@ -1,0 +1,104 @@
+{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %} Dashboard {% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+    <div class="dashboard-top">
+        <div class="dasboard-welcome card">
+            <h2 class="name-perfil">Olá, {{ user.username }}</h2>
+            <p>Resumo rápido das suas conquistas</p>
+            <div class="welcome-stats">
+                <div><strong>{{ perfil.pontos }}</strong><small>Pontos</small></div>
+                <div><strong>{{ perfil.xp }}</strong><small>XP</small></div>
+                <div><strong>{{ resultados|length }}</strong>Quizzes<small></small></div>
+            </div>
+        </div>
+
+        <div class="dashboard-cards">
+            <div class="card small-card">
+                <h4>Nível Atual</h4>
+                <div class="big"> {{ perfil.nivel }} </div>
+            </div>
+            <div class="card small-card">
+                <h4>Melhor Pontuação</h4>
+                <div class="big">
+                    {% with best=resultados dictsortreversed: 'pontuacao' first %}
+                    {% if best %} {{ best.pontuacao }} {% else %} {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+            <div class="card small-card">
+                <h4>Quizzes Respondidos</h4>
+                <div class="big"> {{ resultados|length }} </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-middle">
+        <div class="card chart-card">
+            <h3>Progresso (últimos 10)</h3>
+            <canvas id="sparkline" height="80"></canvas>
+        </div>
+
+        <div class="card activity-card">
+            <h3>Atividades Recentes</h3>
+            <ul>
+                {% for r in resultados|slice:':7' %}
+                <li>
+                    <div class="act-left">
+                        <strong>{{ r.quiz.titulo }}</strong>
+                        <div class="muted small">{{ r.data_realizacao|date:'d/m/Y H:i'}}</div>
+                    </div>
+                    <div class="act-right">
+                        <span class="badge">{{ r.xp_ganho}}</span>
+                        <span class="score">{{ r.pontuacao }}</span>
+                    </div>
+                </li>
+                {% empty %}
+                <li>Nenhuma Atividade Recente</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="dashboard-bottom">
+        <div class="card goals-card">
+            <h3>Metas</h3>
+            <ul>
+                <li>Alcançar <strong>1000 XP</strong></li>
+                <li>Subir para <strong>Intermediário</strong></li>
+                <li>Responder <strong>5 Quizzes</strong> esta semana</li>
+            </ul>
+        </div>
+
+        <div class="card suggestions-card">
+            <h3>Sugestões de quizzes</h3>
+            <ul>
+                <li><a href="{% url 'quiz_list' %}">Noções básicas de orçamento</a></li>
+                <li><a href="{% url 'quiz_list' %}">Poupança e investimento</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Colete últimas pontuações do template (será injetado via data attr)
+    const recentScores = [
+      {% for r in resultados|slice:":10" %}
+        {{ r.pontuacao }}{% if not forloop.last %}, {% endif %}
+      {% endfor %}
+    ];
+    initSparkline('sparkline', recentScores);
+  });
+</script>
+{% endblock %}
