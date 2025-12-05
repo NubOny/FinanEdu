@@ -1,0 +1,42 @@
+{% extends 'FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}Planejamento Financeiro — FinanEdu{% endblock %}
+
+{% block content %}
+<div class="conteudo-container">
+
+    <div class="conteudo-hero">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" class="hero-img">
+        <h1>Planejamento Financeiro</h1>
+        <p class="subtitle">Saiba como organizar sua vida financeira e alcançar suas metas.</p>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-tasks"></i> O que é planejamento financeiro?</h2>
+        <p>É o processo de organizar sua vida financeira para alcançar objetivos,
+        como trocar de celular, comprar uma moto, viajar ou sair das dívidas.</p>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-bullseye"></i> Como definir metas?</h2>
+        <ul class="conteudo-lista">
+            <li>Defina objetivos claros e com prazo.</li>
+            <li>Use metas SMART (específicas, mensuráveis, alcançáveis, relevantes e temporais).</li>
+            <li>Crie metas de curto, médio e longo prazo.</li>
+        </ul>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-wallet"></i> Como organizar seu dinheiro?</h2>
+        <ul class="conteudo-lista">
+            <li>Registre tudo que ganha e gasta.</li>
+            <li>Utilize planilhas ou aplicativos de controle.</li>
+            <li>Separe parte da renda para emergências.</li>
+            <li>Crie o hábito de revisar o orçamento todo mês.</li>
+        </ul>
+    </div>
+
+    <a href="{% url 'index' %}" class="btn-primary voltar-btn">← Voltar</a>
+</div>
+{% endblock %}

@@ -1,4 +1,4 @@
-{% extends 'app_FinanEdu/FinanEdu_content/base.html' %}
+{% extends 'FinanEdu_content/base.html' %}
 {% load static %}
 {% block title %} Login - FinanEdu {% endblock %}
 {% block extra_css %}
@@ -8,7 +8,8 @@
 <div class="auth-container">
     <div class="card auth-card">
         <h2></h2>
-        <form action="">
+        <form action="{% url 'cadastro' %}" method="POST">
+            {% csrf_token %}
             <input type="text" name="username" placeholder="Usuário" required>
             <input type="email" name="email" placeholder="Email" required>
             <input type="password" name="password1" placeholder="Senha" required>

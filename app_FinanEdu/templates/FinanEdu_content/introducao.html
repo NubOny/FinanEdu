@@ -1,0 +1,52 @@
+{% extends 'FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}Introdução à Educação Financeira{% endblock %}
+
+{% block content %}
+<div class="content-page">
+
+  <h1>📘 Introdução à Educação Financeira</h1>
+  <p>
+    A educação financeira é a base para tomar decisões mais inteligentes sobre dinheiro,
+    evitar dívidas e construir um futuro mais estável.
+  </p>
+
+  <h2>🔥 Por que isso é importante?</h2>
+  <ul class="check-list">
+    <li>Evitar dívidas ruins</li>
+    <li>Aprender a poupar com objetivos claros</li>
+    <li>Planejar metas de curto e longo prazo</li>
+    <li>Construir uma vida financeira equilibrada</li>
+  </ul>
+
+  <h2>📌 Conceitos fundamentais</h2>
+  <div class="concept-box">
+    <h3>💡 Receita</h3>
+    <p>Todo dinheiro que entra (salário, vendas, serviços, etc.)</p>
+
+    <h3>💡 Despesa</h3>
+    <p>Todo dinheiro que sai (contas, compras, transporte, lazer...)</p>
+
+    <h3>💡 Patrimônio</h3>
+    <p>O que você possui (bens, reservas, investimentos)</p>
+  </div>
+
+  <h2>📝 Mini atividade</h2>
+  <p>Anote suas principais despesas do dia e classifique entre:</p>
+
+  <ul class="check-list">
+    <li>Essenciais</li>
+    <li>Não essenciais</li>
+    <li>Emergenciais</li>
+  </ul>
+
+  <p>Isso ajuda a entender onde o dinheiro realmente está indo.</p>
+
+  <section class="conteudo-section call-to-action">
+      <h2>Quer testar o que aprendeu?</h2>
+      <p>Faça agora o quiz”! 🎯</p>
+      <a href="{% url 'quiz_list' %}" class="btn-primary">Ir para os Quizzes</a>
+  </section>
+</div>
+{% endblock %}

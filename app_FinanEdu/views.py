@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpResponseForbidden
 from .models import Quiz, Resultado, Perfil, Alternativa
-# from core.forms import PerfilForm
+from app_FinanEdu.forms import PerfilForm, NomeForm
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 QUIZ_JSON = BASE_DIR / "app_FinanEdu" / "static" / "quizzes.json"
@@ -21,6 +21,17 @@ def load_static_quizzes():
         except Exception:
             return []
     return []
+
+def quiz_list(request):
+    # Primeiro tenta carregar quizzes estáticos (arquivo JSON)
+    static_quizzes = load_static_quizzes()
+    if static_quizzes:
+        contexto = {"static_quizzes": static_quizzes, "from_db": False}
+    else:
+        quizzes = Quiz.objects.all().order_by("-data_criacao")
+        contexto = {"quizzes": quizzes, "from_db": True}
+    return render(request, "FinanEdu_game/quiz_list.html", contexto)
+
 
 def index(request):
     return render(request, "FinanEdu_content/index.html")
@@ -40,15 +51,6 @@ def conteudo_planejamento(request):
 def conteudo_consumo(request):
     return render(request, "FinanEdu_content/consumo.html")
 
-def quiz_list(request):
-    # Primeiro tenta carregar quizzes estáticos (arquivo JSON)
-    static_quizzes = load_static_quizzes()
-    if static_quizzes:
-        contexto = {"static_quizzes": static_quizzes, "from_db": False}
-    else:
-        quizzes = Quiz.objects.all().order_by("-data_criacao")
-        contexto = {"quizzes": quizzes, "from_db": True}
-    return render(request, "core/quiz_list.html", contexto)
 
 @login_required
 def quiz_detail(request, quiz_id):
@@ -140,14 +142,14 @@ def quiz_detail(request, quiz_id):
             return redirect("resultado", resultado_id=resultado.id)
         else:
             # passar resultado temporário para renderizar a página de resultado
-            return render(request, "core/resultado.html", {"resultado": resultado, "quiz": quiz, "perfil": perfil, "total": total})
+            return render(request, "FinanEdu_game/resultado.html", {"resultado": resultado, "quiz": quiz, "perfil": perfil, "total": total})
 
     context = {"quiz": quiz, "questoes": questoes, "is_static": is_static}
-    return render(request, "core/quiz_detail.html", context)
+    return render(request, "FinanEdu_game/quiz_detail.html", context)
 
 def ranking(request):
     perfis = Perfil.objects.all().order_by("-pontos")
-    return render(request, "core/ranking.html", {"perfis": perfis})
+    return render(request, "FinanEdu_game/ranking.html", {"perfis": perfis})
 
 def resultado_view(request, resultado_id):
     resultado = get_object_or_404(Resultado, id=resultado_id)
@@ -185,7 +187,7 @@ def resultado_view(request, resultado_id):
         "pct_antes": pct_antes,
         "pct_depois": pct_depois,
     }
-    return render(request, "core/resultado.html", contexto)
+    return render(request, "FinanEdu_game/resultado.html", contexto)
 
 def login_view(request):
     if request.method == "POST":
@@ -198,7 +200,7 @@ def login_view(request):
             return redirect("index")
         messages.error(request, "Usuário ou senha inválidos")
         return redirect("login")
-    return render(request, "core/login.html")
+    return render(request, "FinanEdu_content/login.html")
 
 def logout_view(request):
     logout(request)
@@ -222,7 +224,7 @@ def register_view(request):
         login(request, user)
         messages.success(request, "Conta criada com sucesso!")
         return redirect("index")
-    return render(request, "core/cadastro.html")
+    return render(request, "FinanEdu_content/cadastro.html")
 
 @login_required
 def perfil_view(request):
@@ -252,7 +254,7 @@ def perfil_view(request):
         "pct_depois": pct_depois,
     }
 
-    return render(request, "core/perfil.html", contexto)
+    return render(request, "FinanEdu_content/perfil.html", contexto)
 
 
 @login_required
@@ -277,19 +279,33 @@ def dashboard_view(request):
         "proximo_nivel_xp": proximo_nivel_xp,
         "pct_depois": pct_depois,
     }
-    return render(request, "core/dashboard.html", context)
+    return render(request, "FinanEdu_content/dashboard.html", context)
 
-# @login_required
-# def editar_perfil(request):
-#     perfil = Perfil.objects.get(user=request.user)
+@login_required
+def editar_perfil(request):
+    perfil = Perfil.objects.get(user=request.user)
 
-#     if request.method == "POST":
-#         form = PerfilForm(request.POST, request.FILES, instance=perfil)
-#         if form.is_valid():
-#             form.save()
-#             messages.success(request, "Foto atualizada com sucesso!")
-#             return redirect("perfil")
-#     else:
-#         form = PerfilForm(instance=perfil)
+    if request.method == "POST":
+        form = PerfilForm(request.POST, request.FILES, instance=perfil)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Foto atualizada com sucesso!")
+            return redirect("perfil")
+    else:
+        form = PerfilForm(instance=perfil)
 
-#     return render(request, "core/editar_perfil.html", {"form": form})
+    return render(request, "FinanEdu_content/editar_perfil.html", {"form": form})
+
+@login_required
+def editar_nome(request):
+    user = request.user
+    if request.method == "POST":
+        form = NomeForm(request.POST, instance=user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Nome Atualizado com Sucesso")
+            return redirect("perfil")
+    else:
+        form = NomeForm(instance=user)
+        
+    return render(request, "FinanEdu_content/editar_nome.html", {"form": form})

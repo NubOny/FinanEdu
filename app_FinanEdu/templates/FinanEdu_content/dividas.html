@@ -1,0 +1,53 @@
+{% extends 'FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}Dívidas — FinanEdu{% endblock %}
+
+{% block content %}
+<div class="conteudo-container">
+
+    <div class="conteudo-hero">
+        <img src="{% static 'img/educacaodividas.jpg' %}" class="hero-img">
+        <h1>Como evitar e controlar dívidas</h1>
+        <p class="subtitle">Entenda como juros funcionam e aprenda estratégias para manter seu nome limpo.</p>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-credit-card"></i> O que são dívidas?</h2>
+        <p>Uma dívida surge quando você utiliza dinheiro que ainda não possui, seja por cartão de crédito,
+        empréstimo ou parcelamento. O problema começa quando não há controle e os juros acumulam.</p>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-chart-line"></i> Como os juros funcionam?</h2>
+        <ul class="conteudo-lista">
+            <li>Juros são o custo do dinheiro emprestado.</li>
+            <li>No cartão de crédito, podem ultrapassar <strong>300% ao ano</strong>.</li>
+            <li>Quanto mais tempo leva para pagar, maior o valor final.</li>
+        </ul>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-tools"></i> Como evitar dívidas?</h2>
+        <ul class="conteudo-lista">
+            <li>Não gaste mais do que ganha.</li>
+            <li>Evite compras por impulso.</li>
+            <li>Use cartão de crédito com limite baixo.</li>
+            <li>Antes de parcelar, pergunte: “Eu realmente posso pagar isso?”</li>
+        </ul>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-life-ring"></i> Como sair das dívidas?</h2>
+        <p>Se já está endividado, siga estas etapas:</p>
+        <ol class="conteudo-lista">
+            <li>Liste todas as dívidas (valor, juros e urgência).</li>
+            <li>Negocie com os credores — muitas vezes a taxa cai.</li>
+            <li>Evite novas dívidas enquanto paga as antigas.</li>
+            <li>Use o método “bola de neve” (pagar da menor para a maior).</li>
+        </ol>
+    </div>
+
+    <a href="{% url 'index' %}" class="btn-primary voltar-btn">← Voltar</a>
+</div>
+{% endblock %}

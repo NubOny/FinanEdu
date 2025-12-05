@@ -1,0 +1,40 @@
+{% extends 'FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}Consumo Consciente — FinanEdu{% endblock %}
+
+{% block content %}
+<div class="conteudo-container">
+
+    <div class="conteudo-hero">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0" class="hero-img">
+        <h1>Consumo Consciente</h1>
+        <p class="subtitle">Compre apenas o necessário e aprenda a evitar gastos por impulso.</p>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-leaf"></i> O que é consumo consciente?</h2>
+        <p>É comprar somente o necessário, considerando impacto financeiro e ambiental.</p>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-shopping-basket"></i> Como evitar compras por impulso?</h2>
+        <ul class="conteudo-lista">
+            <li>Planeje suas compras com antecedência.</li>
+            <li>Evite comprar quando estiver ansioso ou triste.</li>
+            <li>Use a “Regra dos 10 minutos”: espere um pouco antes de comprar.</li>
+        </ul>
+    </div>
+
+    <div class="conteudo-bloco">
+        <h2><i class="fas fa-recycle"></i> Pequenas ações que ajudam:</h2>
+        <ul class="conteudo-lista">
+            <li>Leve sua própria sacola ao mercado.</li>
+            <li>Prefira produtos reutilizáveis.</li>
+            <li>Compre de marcas sustentáveis.</li>
+        </ul>
+    </div>
+
+    <a href="{% url 'index' %}" class="btn-primary voltar-btn">← Voltar</a>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'FinanEdu_content/base.html' %}
+{% load static %}
+
+{% block title %}Editar Perfil{% endblock %}
+
+{% block content %}
+<div class="card edit-perfil-card">
+    <h2>Atualizar Nome de Usuário</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn-primary">Salvar</button>
+    </form>
+</div>
+{% endblock %}

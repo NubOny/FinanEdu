@@ -1,0 +1,73 @@
+{% extends "FinanEdu_content/base.html" %}
+{% load static %}
+
+{% block title %}Orçamento Pessoal{% endblock %}
+
+{% block content %}
+<div class="conteudo-container">
+
+    <header class="conteudo-hero">
+        <h1><i class="fas fa-wallet"></i> Orçamento Pessoal</h1>
+        <p>Aprenda a organizar seu dinheiro, planejar gastos e conquistar estabilidade financeira.</p>
+    </header>
+
+    <section class="conteudo-section">
+        <h2><i class="fas fa-coins"></i> O que é um orçamento?</h2>
+        <p>
+            Um orçamento pessoal é um <strong>plano financeiro</strong> que organiza suas receitas 
+            (dinheiro que entra) e despesas (dinheiro que sai). Ele ajuda você a:
+        </p>
+        <ul>
+            <li>evitar dívidas;</li>
+            <li>ter mais controle financeiro;</li>
+            <li>guardar dinheiro para objetivos;</li>
+            <li>tomar decisões mais conscientes.</li>
+        </ul>
+    </section>
+
+    <section class="conteudo-section highlight">
+        <h2><i class="fas fa-chart-line"></i> Como criar um orçamento?</h2>
+        <ol>
+            <li><strong>Liste suas receitas:</strong> salário, mesada, freelas etc.</li>
+            <li><strong>Liste suas despesas fixas:</strong> contas, transporte, assinaturas...</li>
+            <li><strong>Liste despesas variáveis:</strong> lazer, roupas, alimentação fora etc.</li>
+            <li><strong>Defina limites:</strong> quanto pode gastar por categoria.</li>
+            <li><strong>Acompanhe semanalmente:</strong> revise e ajuste quando necessário.</li>
+        </ol>
+    </section>
+
+    <section class="conteudo-section">
+        <h2><i class="fas fa-lightbulb"></i> Dicas Práticas</h2>
+        <div class="grid-dicas">
+            <div class="dica-card">
+                <i class="fas fa-pencil-alt"></i>
+                <p>Anote tudo o que gastar, mesmo valores pequenos.</p>
+            </div>
+            <div class="dica-card">
+                <i class="fas fa-piggy-bank"></i>
+                <p>Separe ao menos 10% da renda para poupança.</p>
+            </div>
+            <div class="dica-card">
+                <i class="fas fa-ban"></i>
+                <p>Evite compras por impulso — espere 24h antes de decidir.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="conteudo-section">
+        <h2><i class="fas fa-tasks"></i> Ferramentas úteis</h2>
+        <ul>
+            <li>Apps de controle financeiro (Mobills, Organizze, Minhas Economias)</li>
+            <li>Planilhas simples no Google Sheets</li>
+            <li>Metodologia dos envelopes (dinheiro dividido por categoria)</li>
+        </ul>
+    </section>
+
+    <section class="conteudo-section call-to-action">
+        <h2>Quer testar o que aprendeu?</h2>
+        <p>Faça agora o quiz de “Noções de Orçamento”! 🎯</p>
+        <a href="{% url 'quiz_list' %}" class="btn-primary">Ir para os Quizzes</a>
+    </section>
+
+</div>
+{% endblock %}

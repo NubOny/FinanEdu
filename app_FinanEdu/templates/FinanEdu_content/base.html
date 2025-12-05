@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=1.5">
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>{% block title %}FinanEdu{% endblock %}</title>
@@ -14,7 +14,9 @@
 <body>
 <nav class="navbar">
     <div class="nav-container">
-        <div class="logo"><i class="fas fa-coins"></i> FinanEdu</div>
+        <a href="{% url 'index' %}">
+            <div class="logo"><i class="fas fa-coins"></i> FinanEdu</div>
+        </a>
         <ul class="nav-links">
             <li><a href="{% url 'index' %}">Início</a></li>
             <li><a href="{% url 'quiz_list' %}">Quizzes</a></li>
@@ -38,22 +40,51 @@
     {% endblock %}
 </header>
 
+<!-- Container dos popups -->
+<div id="popup-container"></div>
+
 <main class="main-content">
     {% if messages %}
-        <div class="messages">
-            {% for message in messages %}
-                <div class="alert {{ message.tags }}">{{ message }}</div>
-            {% endfor %}
-        </div>
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                {% for message in messages %}
+                    showPopup("{{ message|escapejs }}", "{{ message.tags }}");
+                {% endfor %}
+            });
+        </script>
     {% endif %}
+    
     {% block content %}{% endblock %}
 </main>
+
 
 <footer>
     <p>&copy; {{ now.year }} FinanEdu — Educação Financeira Gamificada.</p>
 </footer>
 
 {% block extra_js %}{% endblock %}
+
+
+<script>
+function showPopup(message, tag) {
+    const container = document.getElementById("popup-container");
+
+    const popup = document.createElement("div");
+    popup.classList.add("popup");
+
+    if (tag) popup.classList.add(tag);
+
+    popup.textContent = message;
+
+    container.appendChild(popup);
+
+    // Remove após 4 segundos
+    setTimeout(() => {
+        popup.style.animation = "fadeOut 0.4s forwards";
+        setTimeout(() => popup.remove(), 400);
+    }, 4000);
+}
+</script>
 
 </body>
 

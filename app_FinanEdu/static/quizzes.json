@@ -1,0 +1,145 @@
+[
+  {
+    "titulo": "Noções básicas de orçamento",
+    "descricao": "Teste seus conhecimentos sobre orçamento pessoal.",
+    "dificuldade": "facil",
+    "questoes": [
+      {
+        "texto": "O que é um orçamento pessoal?",
+        "alternativas": [
+          { "texto": "Um plano para organizar receitas e despesas", "correta": true },
+          { "texto": "Uma lista de compras mensais", "correta": false },
+          { "texto": "Um documento obrigatório do banco", "correta": false }
+        ]
+      },
+      {
+        "texto": "Qual é o primeiro passo para montar um orçamento eficiente?",
+        "alternativas": [
+          { "texto": "Anotar todas as fontes de renda", "correta": true },
+          { "texto": "Comprar itens essenciais", "correta": false },
+          { "texto": "Cortar todos os lazeres", "correta": false }
+        ]
+      },
+      {
+        "texto": "O que significa 'gasto supérfluo'?",
+        "alternativas": [
+          { "texto": "Despesas essenciais como água e luz", "correta": false },
+          { "texto": "Gastos não essenciais, como lazer exagerado", "correta": true },
+          { "texto": "Impostos obrigatórios", "correta": false }
+        ]
+      },
+      {
+        "texto": "Qual prática ajuda a manter o orçamento equilibrado?",
+        "alternativas": [
+          { "texto": "Gastar primeiro e anotar depois", "correta": false },
+          { "texto": "Comparar preços antes de comprar", "correta": true },
+          { "texto": "Usar crédito sempre que possível", "correta": false }
+        ]
+      },
+      {
+        "texto": "O que é uma meta financeira?",
+        "alternativas": [
+          { "texto": "Um objetivo de curto ou longo prazo", "correta": true },
+          { "texto": "Uma despesa fixa", "correta": false },
+          { "texto": "Uma taxa cobrada pelo banco", "correta": false }
+        ]
+      }
+    ]
+  },
+
+  {
+    "titulo": "Poupança e investimento",
+    "descricao": "Diferenças básicas entre poupar e investir.",
+    "dificuldade": "medio",
+    "questoes": [
+      {
+        "texto": "Poupança é indicada geralmente para:",
+        "alternativas": [
+          { "texto": "Objetivos de curto prazo", "correta": true },
+          { "texto": "Investidores que aceitam alto risco", "correta": false },
+          { "texto": "Ganhos rápidos e elevados", "correta": false }
+        ]
+      },
+      {
+        "texto": "Investir significa:",
+        "alternativas": [
+          { "texto": "Colocar dinheiro em alternativas que podem render mais", "correta": true },
+          { "texto": "Guardar dinheiro em casa", "correta": false },
+          { "texto": "Comprar itens de valor imediato", "correta": false }
+        ]
+      },
+      {
+        "texto": "O que é risco no mundo dos investimentos?",
+        "alternativas": [
+          { "texto": "A chance de ganhar sempre", "correta": false },
+          { "texto": "A possibilidade de perda ou variação de retorno", "correta": true },
+          { "texto": "Uma taxa cobrada pelos bancos", "correta": false }
+        ]
+      },
+      {
+        "texto": "Qual investimento costuma render mais que a poupança?",
+        "alternativas": [
+          { "texto": "Tesouro Direto", "correta": true },
+          { "texto": "Guardar no cofre", "correta": false },
+          { "texto": "Cartão de crédito", "correta": false }
+        ]
+      },
+      {
+        "texto": "Diversificação significa:",
+        "alternativas": [
+          { "texto": "Colocar dinheiro em diferentes tipos de investimentos", "correta": true },
+          { "texto": "Aplicar tudo no mesmo lugar", "correta": false },
+          { "texto": "Evitar investimentos completamente", "correta": false }
+        ]
+      }
+    ]
+  },
+
+  {
+    "titulo": "Crédito e dívidas",
+    "descricao": "Compreendendo o uso responsável do crédito.",
+    "dificuldade": "dificil",
+    "questoes": [
+      {
+        "texto": "O que é taxa de juros?",
+        "alternativas": [
+          { "texto": "Custo do dinheiro emprestado", "correta": true },
+          { "texto": "Um desconto promocional", "correta": false },
+          { "texto": "Um imposto obrigatório", "correta": false }
+        ]
+      },
+      {
+        "texto": "O que significa crédito rotativo do cartão?",
+        "alternativas": [
+          { "texto": "Parcelamento sem juros", "correta": false },
+          { "texto": "Juros cobrados quando paga-se apenas o mínimo da fatura", "correta": true },
+          { "texto": "Limite extra gratuito", "correta": false }
+        ]
+      },
+      {
+        "texto": "O que é inadimplência?",
+        "alternativas": [
+          { "texto": "Atraso ou falta de pagamento de uma dívida", "correta": true },
+          { "texto": "Ter um limite menor no cartão", "correta": false },
+          { "texto": "Aumento de salário", "correta": false }
+        ]
+      },
+      {
+        "texto": "Como evitar endividamento excessivo?",
+        "alternativas": [
+          { "texto": "Usando crédito apenas quando necessário", "correta": true },
+          { "texto": "Ignorando juros mensais", "correta": false },
+          { "texto": "Pagando sempre o mínimo da fatura", "correta": false }
+        ]
+      },
+      {
+        "texto": "Qual é uma consequência comum de atraso em dívidas?",
+        "alternativas": [
+          { "texto": "Aumento dos juros e multas", "correta": true },
+          { "texto": "Cancelamento automático da dívida", "correta": false },
+          { "texto": "Receber bônus do banco", "correta": false }
+        ]
+      }
+    ]
+  }
+]
